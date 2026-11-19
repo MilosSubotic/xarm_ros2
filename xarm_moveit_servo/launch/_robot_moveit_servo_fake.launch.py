@@ -202,16 +202,16 @@ def launch_setup(context, *args, **kwargs):
 
     # Load controllers
     controller_nodes = []
-    for controller in controllers:
-        controller_nodes.append(Node(
-            package='controller_manager',
-            executable='spawner',
-            output='screen',
-            arguments=[
-                controller,
-                '--controller-manager', '{}/controller_manager'.format(ros_namespace)
-            ],
-        ))
+    # for controller in controllers:
+    #     controller_nodes.append(Node(
+    #         package='controller_manager',
+    #         executable='spawner',
+    #         output='screen',
+    #         arguments=[
+    #             controller,
+    #             '--controller-manager', '{}/controller_manager'.format(ros_namespace)
+    #         ],
+    #     ))
 
     # Launch as much as possible in components
     container = ComposableNodeContainer(
