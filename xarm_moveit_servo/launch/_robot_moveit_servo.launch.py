@@ -240,7 +240,7 @@ def launch_setup(context, *args, **kwargs):
                 plugin='joy::Joy',
                 name='joy_node',
                 parameters=[
-                    # {'autorepeat_rate': 50.0},
+                    {'autorepeat_rate': 100.0},  # joystick twist every Servo cycle (publish_period 0.01), so the slide guard is fresh
                 ],
                 # extra_arguments=[{'use_intra_process_comms': True}],
             ),
