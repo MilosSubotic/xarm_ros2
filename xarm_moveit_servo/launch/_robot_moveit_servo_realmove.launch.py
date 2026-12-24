@@ -182,7 +182,12 @@ def launch_setup(context, *args, **kwargs):
         executable='joint_state_publisher',
         name='joint_state_publisher',
         output='screen',
-        parameters=[{'source_list': ['{}{}/joint_states'.format(prefix.perform(context), hw_ns.perform(context))]}],
+        # rate: the default 10 Hz made Servo and the slide guard see the arm up to 100 ms late, so they
+        # reacted too late and the arm went into singularities (the driver publishes 100 Hz with report_type dev).
+        parameters=[{
+            'source_list': ['{}{}/joint_states'.format(prefix.perform(context), hw_ns.perform(context))],
+            'rate': 100,
+        }],
         remappings=[
             ('follow_joint_trajectory', '{}/follow_joint_trajectory'.format(xarm_traj_controller)),
         ],
@@ -259,6 +264,9 @@ def launch_setup(context, *args, **kwargs):
                 plugin='joy::Joy',
                 name='joy_node',
                 parameters=[
+                    # The ShanWan pad's left stick sometimes stays at ~0.3 after release (measured), so the arm drifted.
+                    # joy rescales the rest, full stick is still 1.
+                    {'deadzone': 0.35},
                     {'autorepeat_rate': 100.0},  # joystick twist every Servo cycle (publish_period 0.01), so the slide guard is fresh
                 ],
                 # extra_arguments=[{'use_intra_process_comms': True}],

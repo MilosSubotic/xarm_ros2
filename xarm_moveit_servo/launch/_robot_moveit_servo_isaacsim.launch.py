@@ -261,6 +261,9 @@ def launch_setup(context, *args, **kwargs):
                 plugin='joy::Joy',
                 name='joy_node',
                 parameters=[
+                    # The ShanWan pad's left stick sometimes stays at ~0.3 after release (measured), so the arm drifted.
+                    # joy rescales the rest, full stick is still 1.
+                    {'deadzone': 0.35},
                     {'autorepeat_rate': 100.0},  # joystick twist every Servo cycle (publish_period 0.01), so the slide guard is fresh
                 ],
                 # extra_arguments=[{'use_intra_process_comms': True}],

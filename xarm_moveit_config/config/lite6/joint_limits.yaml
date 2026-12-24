@@ -1,34 +1,39 @@
 # joint_limits.yaml allows the dynamics properties specified in the URDF to be overwritten or augmented as needed
 # Specific joint properties can be changed with the keys [max_position, min_position, max_velocity, max_acceleration]
 # Joint limits can be turned off with [has_velocity_limits, has_acceleration_limits]
+# max_velocity 0.38 (was 2.14): the real robot runs in reduced mode with max joint speed 0.4 rad/s
+# (glue_events_routines/launch/_common.launch.py, set_reduced_max_joint_speed). With 2.14 Servo commanded
+# joints faster than the robot could follow, its commanded state ran up to 62 deg ahead of the real arm
+# (measured), Servo checked singularities on that state, the slide guard on the real one, and the arm
+# got stuck near singularities (also C31 from the big tracking error). Keep it below the reduced speed.
 joint_limits:
   joint1:
     has_velocity_limits: true
-    max_velocity: 2.14
+    max_velocity: 0.38
     has_acceleration_limits: true
     max_acceleration: 10.0
   joint2:
     has_velocity_limits: true
-    max_velocity: 2.14
+    max_velocity: 0.38
     has_acceleration_limits: true
     max_acceleration: 10.0
   joint3:
     has_velocity_limits: true
-    max_velocity: 2.14
+    max_velocity: 0.38
     has_acceleration_limits: true
     max_acceleration: 10.0
   joint4:
     has_velocity_limits: true
-    max_velocity: 2.14
+    max_velocity: 0.38
     has_acceleration_limits: true
     max_acceleration: 10.0
   joint5:
     has_velocity_limits: true
-    max_velocity: 2.14
+    max_velocity: 0.38
     has_acceleration_limits: true
     max_acceleration: 10.0
   joint6:
     has_velocity_limits: true
-    max_velocity: 2.14
+    max_velocity: 0.38
     has_acceleration_limits: true
     max_acceleration: 10.0

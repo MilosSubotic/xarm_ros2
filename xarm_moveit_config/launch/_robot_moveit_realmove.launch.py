@@ -149,7 +149,12 @@ def launch_setup(context, *args, **kwargs):
         executable='joint_state_publisher',
         name='joint_state_publisher',
         output='screen',
-        parameters=[{'source_list': ['{}{}/joint_states'.format(prefix.perform(context), hw_ns.perform(context))]}],
+        # rate: the default 10 Hz made Servo and the slide guard see the arm up to 100 ms late, so they
+        # reacted too late and the arm went into singularities (the driver publishes 150 Hz with report_type dev).
+        parameters=[{
+            'source_list': ['{}{}/joint_states'.format(prefix.perform(context), hw_ns.perform(context))],
+            'rate': 100,
+        }],
         remappings=[
             ('follow_joint_trajectory', '{}{}_traj_controller/follow_joint_trajectory'.format(prefix.perform(context), xarm_type)),
         ],
