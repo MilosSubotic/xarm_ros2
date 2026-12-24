@@ -23,6 +23,7 @@ def generate_launch_description():
     add_vacuum_gripper = LaunchConfiguration('add_vacuum_gripper', default=False)
 
     with_planning = LaunchConfiguration('with_planning', default=False)
+    en_joystick_input = LaunchConfiguration('en_joystick_input', default=True)
 
     # robot moveit servo launch
     # xarm_moveit_servo/launch/_robot_moveit_servo.launch.py
@@ -39,6 +40,7 @@ def generate_launch_description():
             'add_vacuum_gripper': add_vacuum_gripper,
             'robot_type': 'lite',
             'with_planning': with_planning,
+            'en_joystick_input': en_joystick_input,
         }.items(),
     )
     

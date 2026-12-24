@@ -78,6 +78,8 @@ def launch_setup(context, *args, **kwargs):
     ros_namespace = LaunchConfiguration('ros_namespace', default='').perform(context)
 
     with_planning = LaunchConfiguration('with_planning', default=False)
+    # false: no xarm_joystick_input_node, so another node can drive Servo from the joypad alone
+    en_joystick_input = LaunchConfiguration('en_joystick_input', default=True)
 
     moveit_config_package_name = 'xarm_moveit_config'
     controllers_name = 'controllers' if ros2_control_plugin.perform(context) == 'uf_robot_hardware/UFRobotSystemHardware' else 'fake_controllers'
@@ -306,11 +308,12 @@ def launch_setup(context, *args, **kwargs):
         output="screen",
     )
 
+    joystick_nodes = [joystick_node] if parse_bool(en_joystick_input.perform(context)) else []
+
     if parse_bool(with_planning.perform(context)):
         return [
             container,
-            joystick_node
-        ]
+        ] + joystick_nodes
     else:
         return [
             robot_state_publisher_node,
@@ -325,9 +328,8 @@ def launch_setup(context, *args, **kwargs):
             ros2_control_launch,
             # servo_node,
             container,
-            joystick_node,
             traj_controller_node,
-        ] + controller_nodes
+        ] + joystick_nodes + controller_nodes
 
 
 def generate_launch_description():
